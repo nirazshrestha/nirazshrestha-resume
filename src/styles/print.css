@@ -1,0 +1,104 @@
+@page {
+  size: A4;
+  margin: 17mm;
+}
+@media print {
+  body,
+  body * {
+    background: none !important;
+    color: black !important;
+    box-shadow: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    letter-spacing: normal !important;
+  }
+  body {
+    font:
+      11pt/1.35 Arial,
+      sans-serif;
+  }
+  header,
+  footer,
+  .skip,
+  .hero,
+  .cursor,
+  .mono,
+  button,
+  svg,
+  img,
+  summary {
+    display: none !important;
+  }
+  .print-intro {
+    display: block !important;
+  }
+  .content .wrap,
+  .row,
+  .tags,
+  .skill,
+  .project,
+  .row a,
+  .row div {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+    min-height: 0;
+  }
+  .row h2 {
+    margin: 12pt 0 5pt;
+    border-bottom: 0.5pt solid;
+    font-size: 15pt;
+  }
+  .row h3 {
+    font-size: 12pt;
+  }
+  .row p,
+  .row h3 + p,
+  .row p + p,
+  .row .tools,
+  .row a,
+  details {
+    margin: 2pt 0;
+    font: inherit;
+    border: none;
+    padding: 0;
+  }
+  .row .tags {
+    display: inline;
+  }
+  .skill .tags {
+    margin-left: 6pt;
+  }
+  .tags span {
+    font: inherit;
+    padding: 0;
+  }
+  .tags span + span:before {
+    content: ", ";
+  }
+  .row a[href^="https"]:after {
+    content: " (" attr(href) ")";
+  }
+  .job:before {
+    display: none;
+  }
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  article,
+  .skill,
+  li {
+    break-inside: avoid;
+  }
+  .row > div:first-child,
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

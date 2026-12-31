@@ -1,0 +1,133 @@
+.content {
+  background: linear-gradient(var(--paper), white 15%, white 72%, var(--paper));
+}
+.row {
+  display: grid;
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+  gap: var(--gap);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+.row h2 {
+  margin-top: 0.25em;
+}
+.row p + p,
+.row h3 + p,
+.row article + article,
+.tags {
+  margin-top: 1em;
+}
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tags span {
+  display: inline-block;
+  background: #eef5ff;
+  color: #234e95;
+  border-radius: var(--pill);
+  padding: 0.48em 0.95em;
+  font-size: 0.88rem;
+  font-weight: 510;
+}
+.skill {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.skill:first-child {
+  padding-top: 0;
+}
+.job {
+  border-left: 2px solid var(--lavender);
+  padding-left: var(--gap);
+  position: relative;
+}
+.job:before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.row ul {
+  list-style: disc inside;
+}
+.project {
+  padding: clamp(1rem, 3vw, 3rem);
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  transition:
+    transform var(--duration),
+    box-shadow var(--duration);
+}
+.project img {
+  transition: transform 0.5s;
+}
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 54px #2b458023;
+}
+.project:hover img {
+  transform: scale(1.04);
+}
+.row .tools {
+  font: 500 0.92rem/1.7 var(--font-geist-mono);
+  color: var(--blue);
+}
+details {
+  margin: 1.3rem 0 0.6rem;
+  border-block: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+summary,
+.row a,
+footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 570;
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+}
+details[open] svg {
+  rotate: 45deg;
+}
+.row a {
+  color: var(--blue);
+  margin-right: 0.6em;
+}
+.row a:hover,
+footer a:hover {
+  text-decoration: underline;
+}
+.row .email {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  letter-spacing: -0.04em;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+@media (min-width: 880px) {
+  .row {
+    grid-template-columns: 36% 1fr;
+  }
+  .skill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .skill .tags {
+    margin: 0;
+    justify-content: flex-end;
+  }
+}

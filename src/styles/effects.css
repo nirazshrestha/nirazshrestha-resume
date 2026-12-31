@@ -1,0 +1,123 @@
+.backdrop,
+.backdrop:before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.backdrop {
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 35% 51% at 87% 56%, #c4b5fd7a, transparent),
+    radial-gradient(ellipse 34% 53% at 63% 43%, #67e8f94d, transparent),
+    radial-gradient(ellipse 33% 36% at 3% 100%, #c4b5fd36, transparent);
+}
+.backdrop:before {
+  content: "";
+  background-image:
+    linear-gradient(#4a6aae14 1px, transparent 1px),
+    linear-gradient(90deg, #4a6aae14 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 68% 64% at 67% 48%, black, transparent);
+}
+.cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .backdrop div {
+    position: absolute;
+    left: -220px;
+    top: -220px;
+    width: 440px;
+    height: 440px;
+    transform: translate3d(var(--x, -500px), var(--y, -500px), 0);
+    background: radial-gradient(#69ccff24, transparent 70%);
+    transition: transform 0.4s ease-out;
+  }
+  .cursor {
+    display: block;
+    position: fixed;
+    pointer-events: none;
+    top: -20px;
+    left: -20px;
+    transform: translate(-100px, -100px);
+    z-index: var(--pointer-layer);
+  }
+  .cursor div {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid #2563ebaa;
+    border-radius: 50%;
+    background: #2563eb0b;
+    box-shadow: 0 0 30px #2563eb26;
+    transition: scale 0.26s var(--ease);
+  }
+  .cursor[data-hover="true"] div {
+    scale: 1.7;
+    border-width: 1px;
+  }
+  body:active .cursor div {
+    scale: 0.8;
+  }
+  html:not(:hover) .cursor {
+    opacity: 0;
+  }
+  .pill {
+    transition:
+      transform var(--duration) var(--ease),
+      color 0.3s;
+  }
+  .pill:hover {
+    transform: translate(var(--mx, 0), var(--my, 0));
+    color: white;
+  }
+  .pill:before {
+    content: "";
+    position: absolute;
+    width: 210%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    left: var(--ox, 50%);
+    top: var(--oy, 50%);
+    transform: translate(-50%, -50%) scale(0);
+    background: #163fa0;
+    z-index: -1;
+    transition: transform 0.5s var(--ease);
+  }
+  .secondary:before {
+    background: var(--blue);
+  }
+  .pill:hover:before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .badge {
+    animation: float 4.5s ease-in-out infinite alternate;
+  }
+  .ts,
+  .terminal {
+    animation-delay: -3s;
+  }
+  .art {
+    content-visibility: auto;
+    overflow-clip-margin: 45px;
+  }
+}
+@keyframes float {
+  to {
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    scroll-behavior: auto;
+  }
+  .project:hover,
+  .project:hover img {
+    transform: none;
+  }
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
